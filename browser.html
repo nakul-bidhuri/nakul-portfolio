@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nakul Bidhuri | Work Hub</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:Inter,Segoe UI,Arial,sans-serif;
+  background:
+    radial-gradient(circle at 20% 10%,rgba(63,255,210,.18),transparent 30%),
+    radial-gradient(circle at 80% 20%,rgba(139,127,255,.18),transparent 32%),
+    #050816;
+  color:#eef2ff;
+  min-height:100vh;
+}
+a{text-decoration:none;color:inherit}
+.workhub{
+  width:min(1180px,92%);
+  margin:28px auto;
+  display:grid;
+  grid-template-columns:300px 1fr;
+  gap:22px;
+}
+.sidebar,.main{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);
+  backdrop-filter:blur(22px);
+  border-radius:28px;
+  box-shadow:0 20px 60px rgba(0,0,0,.35);
+}
+.sidebar{
+  padding:26px;
+  min-height:86vh;
+  position:sticky;
+  top:24px;
+}
+.avatar{
+  width:116px;height:116px;border-radius:28px;object-fit:cover;
+  border:3px solid rgba(63,255,210,.8);
+  box-shadow:0 0 35px rgba(63,255,210,.22);
+}
+.badge{
+  display:inline-block;
+  margin-top:18px;
+  padding:7px 12px;
+  border-radius:100px;
+  background:rgba(63,255,210,.12);
+  color:#3fffd2;
+  font-size:12px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.name{font-size:30px;margin-top:18px;line-height:1.05}
+.role{color:#a7b0cf;margin-top:10px;line-height:1.6;font-size:14px}
+.quick{display:grid;gap:12px;margin-top:26px}
+.quick a{
+  padding:13px 14px;
+  border-radius:16px;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.1);
+  transition:.25s;
+}
+.quick a:hover{transform:translateX(6px);border-color:#3fffd2;color:#3fffd2}
+.main{padding:30px}
+.hero{
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:20px;
+  align-items:stretch;
+}
+.hero-card,.nav-card,.project-card,.content-card{
+  background:rgba(255,255,255,.055);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:24px;
+  padding:24px;
+}
+.eyebrow{color:#3fffd2;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.hero h1{font-size:48px;line-height:1.02;margin:14px 0}
+.hero p{color:#a7b0cf;line-height:1.8;max-width:620px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{
+  padding:13px 18px;
+  border-radius:15px;
+  font-weight:700;
+  font-size:14px;
+  border:none;
+  cursor:pointer;
+}
+.primary{background:linear-gradient(135deg,#3fffd2,#8b7fff);color:#050816}
+.nav-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.nav-card{
+  text-align:left;
+  cursor:pointer;
+  transition:.25s;
+  min-height:135px;
+}
+.nav-card:hover{transform:translateY(-6px);border-color:rgba(63,255,210,.45)}
+.nav-card .emoji{font-size:28px;margin-bottom:10px}
+.nav-card h3{font-size:19px;margin-bottom:6px}
+.nav-card p{font-size:13px;color:#a7b0cf;line-height:1.6}
+.section{margin-top:26px}
+.section h2{font-size:26px;margin-bottom:16px}
+.page{display:none}
+.page.active{display:block}
+.content-card p{color:#a7b0cf;line-height:1.8;font-size:15px}
+.content-card ul{margin-top:14px;padding-left:18px;color:#c8d0ec;line-height:1.9}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.project-card{transition:.25s}
+.project-card:hover{transform:translateY(-6px);border-color:rgba(63,255,210,.45)}
+.project-card span{
+  display:inline-block;
+  font-size:12px;
+  color:#3fffd2;
+  background:rgba(63,255,210,.1);
+  padding:6px 10px;
+  border-radius:100px;
+  margin-bottom:14px;
+}
+.project-card h3{font-size:20px;margin-bottom:9px}
+.project-card p{color:#a7b0cf;line-height:1.7;font-size:14px}
+.skills{display:flex;gap:10px;flex-wrap:wrap}
+.skills span{
+  padding:10px 13px;border-radius:100px;
+  background:rgba(255,255,255,.07);
+  color:#d7ddf5;
+  border:1px solid rgba(255,255,255,.1);
+  font-size:14px;
+}
+.contact-form{display:grid;gap:14px;margin-top:8px}
+.contact-form label{font-weight:700;color:#eef2ff}
+.contact-form input,.contact-form textarea{
+  width:100%;
+  padding:15px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.08);
+  color:#fff;
+  font-size:15px;
+  outline:none;
+}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:#9fa8c7}
+.contact-form input:focus,.contact-form textarea:focus{border-color:#3fffd2}
+.contact-form textarea{min-height:140px;resize:vertical}
+.contact-form button{
+  width:120px;
+  padding:13px;
+  border:none;
+  border-radius:14px;
+  background:linear-gradient(135deg,#3fffd2,#8b7fff);
+  color:#050816;
+  font-weight:800;
+  cursor:pointer;
+}
+.note{font-size:13px;color:#a7b0cf;margin-top:12px}
+@media(max-width:900px){
+  .workhub{grid-template-columns:1fr}
+  .sidebar{position:relative;min-height:auto}
+  .hero{grid-template-columns:1fr}
+  .projects,.nav-grid{grid-template-columns:1fr}
+  .hero h1{font-size:36px}
+}
+</style>
+</head>
+<body>
+
+<div class="workhub">
+  <aside class="sidebar">
+    <img src="profile.jpg" class="avatar" alt="Nakul Bidhuri">
+    <div class="badge">Work Hub</div>
+    <h2 class="name">Nakul<br>Bidhuri</h2>
+    <p class="role">Data Science student building practical projects with Python, AI/ML, web development and modern tools.</p>
+
+    <div class="quick">
+      <a href="https://github.com/nakul-bidhuri" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/nakul-bidhuri/" target="_blank">LinkedIn</a>
+      <a href="mailto:nakulbidhuri05@gmail.com">Email Me</a>
+      <a href="resume.pdf" target="_blank">View Resume</a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <section class="hero">
+      <div class="hero-card">
+        <div class="eyebrow">Portfolio Collection</div>
+        <h1>My Work,<br>Skills & Profiles</h1>
+        <p>Passionate about building intelligent, user-focused software through Python, AI/ML, and modern web technologies. Explore my projects, technical skills, and professional journey.</p>
+        <div class="ctas">
+          <a class="btn primary" href="resume.pdf" target="_blank">Download Resume</a>
+        </div>
+      </div>
+
+      <div class="nav-grid">
+        <div class="nav-card" onclick="openPage('about')">
+          <div class="emoji">👤</div>
+          <h3>About Me</h3>
+          <p>Know more about me, my interests and my learning journey.</p>
+        </div>
+
+        <div class="nav-card" onclick="openPage('projects')">
+          <div class="emoji">💻</div>
+          <h3>Projects</h3>
+          <p>View my AI, Python, web and data science projects.</p>
+        </div>
+
+        <div class="nav-card" onclick="openPage('skills')">
+          <div class="emoji">🧠</div>
+          <h3>Skills</h3>
+          <p>See the technologies and tools I am learning and using.</p>
+        </div>
+
+        <div class="nav-card" onclick="openPage('contact')">
+          <div class="emoji">📩</div>
+          <h3>Contact Form</h3>
+          <p>Send your message directly to my personal email.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div id="about" class="page active">
+        <h2>About Me</h2>
+        <div class="content-card">
+          <p>
+            Hi, I'm <b>Nakul Bidhuri</b>, a B.Tech Data Science student interested in building practical and useful digital solutions.
+            I enjoy working with Python, AI/ML, web development and modern technologies. My goal is to keep improving through real projects
+            and build software that solves real-world problems.
+          </p>
+          <ul>
+            <li>Interested in Python development, AI/ML and data science.</li>
+            <li>Building projects for portfolio, resume and practical learning.</li>
+            <li>Focused on consistency, learning and improving every day.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="projects" class="page">
+        <h2>Featured Projects</h2>
+        <div class="projects">
+          <div class="project-card">
+            <span>Python + Streamlit</span>
+            <h3>Weather Intelligence Pro</h3>
+            <p>Real-time weather dashboard using API data, SQLite history, charts and weather analytics.</p>
+          </div>
+          <div class="project-card">
+            <span>Computer Vision</span>
+            <h3>GestureFlow</h3>
+            <p>Air gesture project focused on human-computer interaction using vision-based controls.</p>
+          </div>
+          <div class="project-card">
+            <span>Web Scraping</span>
+            <h3>LeadExtractor Pro</h3>
+            <p>Python tool to extract public emails and company details from websites for lead generation.</p>
+          </div>
+          <div class="project-card">
+            <span>HTML + CSS</span>
+            <h3>Personal Portfolio</h3>
+            <p>Modern personal portfolio with responsive layout, animations, professional links and resume.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="skills" class="page">
+        <h2>Skills</h2>
+        <div class="content-card">
+          <div class="skills">
+            <span>Python</span>
+            <span>Data Science</span>
+            <span>AI / ML</span>
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+            <span>Streamlit</span>
+            <span>GitHub</span>
+            <span>SQLite</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="contact" class="page">
+        <h2>Contact Me</h2>
+        <div class="content-card">
+          <form class="contact-form" action="https://formsubmit.co/nakulbidhuri05@gmail.com" method="POST">
+            <label>Name</label>
+            <input type="text" name="name" placeholder="Your name" required>
+
+            <label>Email</label>
+            <input type="email" name="email" placeholder="Your email" required>
+
+            <label>Message</label>
+            <textarea name="message" placeholder="Your message" required></textarea>
+
+            <input type="hidden" name="_subject" value="New message from Nakul Portfolio">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+
+            <button type="submit">Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+function openPage(id){
+  document.querySelectorAll(".page").forEach(page => page.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelector(".section").scrollIntoView({behavior:"smooth", block:"start"});
+}
+</script>
+
+</body>
+</html>
